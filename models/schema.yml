@@ -1,0 +1,88 @@
+version: 1
+
+models:
+  - name: stg_assessments
+    columns:
+      - name: id_assessment
+        data_tests:
+          - unique
+          - not_null
+      - name: code_module
+        data_tests:
+          - not_null
+      - name: code_presentation
+        data_tests:
+          - not_null
+
+  - name: stg_courses
+    columns:
+      - name: code_module
+        data_tests:
+          - not_null
+      - name: code_presentation
+        data_tests:
+          - not_null
+      - name: module_presentation_length
+        data_tests:
+          - not_null
+
+  - name: stg_student_assessment
+    columns:
+      - name: id_assessment
+        data_tests:
+          - not_null
+      - name: id_student
+        data_tests:
+          - not_null
+
+  - name: stg_student_info
+    columns:
+      - name: code_module
+        data_tests:
+          - not_null
+      - name: code_presentation
+        data_tests:
+          - not_null
+      - name: id_student
+        data_tests:
+          - not_null
+
+  - name: stg_student_registration
+    columns:
+      - name: code_module
+        data_tests:
+          - not_null
+      - name: code_presentation
+        data_tests:
+          - not_null
+      - name: id_student
+        data_tests:
+          - not_null
+
+  - name: stg_student_vle
+    columns:
+      - name: code_module
+        data_tests:
+          - not_null
+      - name: code_presentation
+        data_tests:
+          - not_null
+      - name: id_student
+        data_tests:
+          - not_null
+      - name: id_site
+        data_tests:
+          - not_null
+
+  - name: stg_vle
+    columns:
+      - name: id_site
+        data_tests:
+          - unique
+          - not_null
+      - name: code_module
+        data_tests:
+          - not_null
+      - name: code_presentation
+        data_tests:
+          - not_null
